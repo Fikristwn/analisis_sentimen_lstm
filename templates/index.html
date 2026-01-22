@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisis Sentimen Kebijakan Gubernur</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,.08);
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .pre-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #0d6efd;
+            padding: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        footer {
+            font-size: 14px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <span class="navbar-brand">
+            <i class="bi bi-bar-chart-fill"></i> Sentimen LSTM
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- JUDUL -->
+    <div class="text-center mb-4">
+        <h3 class="fw-bold">Analisis Sentimen Kebijakan Gubernur</h3>
+        <p class="text-muted">Deep Learning LSTM</p>
+    </div>
+
+    <!-- INPUT TEKS -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-chat-text"></i> Analisis Teks
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <textarea name="teks" class="form-control" rows="4"
+                    placeholder="Masukkan komentar..."></textarea>
+                <button class="btn btn-primary mt-3">
+                    <i class="bi bi-search"></i> Analisis
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if teks_preproses %}
+    <!-- HASIL PREPROCESSING -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-gear"></i> Hasil Preprocessing
+        </div>
+        <div class="card-body">
+            <p><strong>Teks Asli:</strong></p>
+            <div class="pre-box mb-3">{{ teks_asli }}</div>
+
+            <p><strong>Teks Setelah Preprocessing:</strong></p>
+            <div class="pre-box">{{ teks_preproses }}</div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if hasil %}
+    <!-- HASIL SENTIMEN -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-check-circle"></i> Hasil Analisis Sentimen
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info mb-0">
+                <strong>Sentimen:</strong> {{ hasil }} <br>
+                <strong>Skor Probabilitas:</strong> {{ skor }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- UPLOAD EXCEL -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-file-earmark-excel"></i> Analisis Excel
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" class="form-control">
+                <button class="btn btn-success mt-3">
+                    <i class="bi bi-upload"></i> Upload & Analisis
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if tabel %}
+    <!-- TABEL -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-table"></i> Hasil Analisis Excel
+        </div>
+        <div class="card-body table-responsive">
+            {{ tabel|safe }}
+        </div>
+    </div>
+
+    <!-- WORDCLOUD -->
+    <div class="card mb-4">
+        <div class="card-header fw-semibold">
+            <i class="bi bi-cloud"></i> WordCloud
+        </div>
+        <div class="card-body text-center">
+            <img src="{{ url_for('static', filename='wordcloud.png') }}"
+                 class="img-fluid rounded">
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<footer class="text-center py-3">
+    © 2026 Analisis Sentimen Kebijakan Gubernur
+</footer>
+
+</body>
+</html>
